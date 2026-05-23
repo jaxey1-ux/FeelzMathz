@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mathz — Feelz</title>
+<meta name="description" content="A short questionnaire to estimate the eighteen-year cost of decisions you are currently not making.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400;1,9..144,500&family=JetBrains+Mono:wght@400;500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4F1EA;
+    --bg-card: #FFFFFF;
+    --ink: #1A1A1A;
+    --ink-soft: #5A5A5A;
+    --ink-faint: #8A8A8A;
+    --line: #D9D4C7;
+    --line-soft: #E8E3D6;
+    --accent: #2B2B2B;
+    --feelz: #6B4FBB;
+    --feelz-soft: #EEE9F8;
+    --green: #1F5F3F;
+    --red: #8B2424;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html, body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    line-height: 1.5;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .page {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 48px;
+  }
+
+  .brand {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+
+  .brand .feelz-mark {
+    color: var(--feelz);
+    font-weight: 500;
+  }
+
+  .product {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 32px;
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+
+  .step-counter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: var(--ink-faint);
+  }
+
+  .screen { display: none; flex: 1; }
+  .screen.active { display: flex; flex-direction: column; }
+
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 24px;
+  }
+
+  h1 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 44px;
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+
+  h1 em {
+    font-style: italic;
+    font-weight: 400;
+  }
+
+  h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 400;
+    font-size: 36px;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 32px;
+    color: var(--ink);
+  }
+
+  .lede {
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--ink-soft);
+    max-width: 480px;
+    margin-bottom: 40px;
+  }
+
+  .sub {
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin-bottom: 32px;
+    margin-top: -16px;
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 40px;
+  }
+
+  .option {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 18px 22px;
+    font-family: 'Inter', sans-serif;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .option:hover {
+    border-color: var(--feelz);
+    background: #FFFFFF;
+    transform: translateY(-1px);
+  }
+
+  .option .arrow {
+    opacity: 0;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    color: var(--feelz);
+    transition: opacity 0.15s ease;
+  }
+
+  .option:hover .arrow { opacity: 1; }
+
+  .slider-block {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 32px;
+    margin-bottom: 32px;
+  }
+
+  .slider-value {
+    font-family: 'Fraunces', serif;
+    font-size: 72px;
+    font-weight: 300;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    margin-bottom: 24px;
+    color: var(--ink);
+  }
+
+  .slider-value .unit {
+    font-size: 18px;
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--ink-faint);
+    margin-left: 8px;
+    letter-spacing: 0.05em;
+    vertical-align: super;
+    font-weight: 400;
+  }
+
+  input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 2px;
+    background: var(--line);
+    outline: none;
+    cursor: pointer;
+  }
+
+  input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: var(--ink);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.15s ease;
+  }
+
+  input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.15);
+    background: var(--feelz);
+  }
+
+  input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: var(--ink);
+    border-radius: 50%;
+    cursor: pointer;
+    border: none;
+  }
+
+  .slider-range {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.05em;
+  }
+
+  .btn {
+    background: var(--ink);
+    color: var(--bg);
+    border: none;
+    padding: 16px 28px;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    border-radius: 4px;
+    align-self: flex-start;
+    transition: all 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .btn:hover {
+    background: var(--feelz);
+    transform: translateY(-1px);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid var(--line);
+  }
+
+  .btn-secondary:hover {
+    background: var(--bg-card);
+    border-color: var(--ink);
+    color: var(--ink);
+  }
+
+  .btn-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+
+  /* Reveal screen */
+  .reveal-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--feelz);
+    margin-bottom: 16px;
+  }
+
+  .reveal-title {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 28px;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    margin-bottom: 40px;
+    color: var(--ink);
+    max-width: 480px;
+  }
+
+  .figure-card {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    padding: 28px 32px;
+    margin-bottom: 12px;
+    position: relative;
+  }
+
+  .figure-card.feelz-card {
+    border-color: var(--feelz);
+    background: var(--feelz-soft);
+  }
+
+  .figure-card.diff-card {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  .figure-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 12px;
+  }
+
+  .feelz-card .figure-label { color: var(--feelz); }
+  .diff-card .figure-label { color: rgba(255,255,255,0.6); }
+
+  .figure-value {
+    font-family: 'Fraunces', serif;
+    font-weight: 300;
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--ink);
+  }
+
+  .feelz-card .figure-value { color: var(--feelz); }
+  .diff-card .figure-value { color: var(--bg); }
+
+  .figure-currency {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--ink-faint);
+    margin-right: 8px;
+    vertical-align: super;
+    letter-spacing: 0.05em;
+  }
+
+  .feelz-card .figure-currency { color: var(--feelz); opacity: 0.6; }
+  .diff-card .figure-currency { color: rgba(255,255,255,0.5); }
+
+  .figure-note {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 14px;
+    line-height: 1.5;
+  }
+
+  .diff-card .figure-note { color: rgba(255,255,255,0.7); }
+
+  .verdict {
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--feelz);
+    border-radius: 4px;
+    padding: 28px 32px;
+    margin: 24px 0 32px;
+  }
+
+  .verdict-text {
+    font-family: 'Fraunces', serif;
+    font-style: italic;
+    font-size: 22px;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+
+  .footnote {
+    font-size: 12px;
+    color: var(--ink-faint);
+    line-height: 1.6;
+    padding-top: 24px;
+    margin-top: 40px;
+    border-top: 1px solid var(--line);
+    max-width: 520px;
+  }
+
+  .footer {
+    margin-top: auto;
+    padding-top: 40px;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .footer span { color: var(--feelz); font-weight: 500; }
+
+  .progress {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 40px;
+  }
+
+  .progress-dot {
+    flex: 1;
+    height: 2px;
+    background: var(--line-soft);
+    border-radius: 1px;
+    transition: background 0.3s ease;
+  }
+
+  .progress-dot.done { background: var(--ink); }
+  .progress-dot.current { background: var(--feelz); }
+
+  /* Subtle entrance animation */
+  .screen.active {
+    animation: fadeIn 0.4s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 640px) {
+    .page { padding: 20px 18px 60px; }
+    h1 { font-size: 34px; }
+    h2 { font-size: 26px; }
+    .figure-value { font-size: 42px; }
+    .slider-value { font-size: 56px; }
+    .product { font-size: 26px; }
+    .verdict { padding: 22px 24px; }
+    .verdict-text { font-size: 18px; }
+  }
+
+  /* Print / share hide */
+  .no-print { }
+</style>
+</head>
+<body>
+
+<div class="page">
+
+  <div class="header">
+    <div class="brand"><span class="feelz-mark">feelz</span> &nbsp;/&nbsp; personal projection</div>
+    <div class="step-counter" id="stepCounter">Intro</div>
+  </div>
+
+  <div class="screen active" id="screen-intro">
+    <div class="eyebrow">Personal cost projection · 2026 figures</div>
+    <h1>Let's do the <em>maths.</em></h1>
+    <p class="lede">A short questionnaire to estimate the eighteen-year cost of decisions you are currently not making. Takes ninety seconds. Numbers grounded in average South African household data.</p>
+    <button class="btn" onclick="next()">Begin projection <span>→</span></button>
+  </div>
+
+  <div class="screen" id="screen-1">
+    <div class="progress">
+      <div class="progress-dot current"></div>
+      <div class="progress-dot"></div>
+      <div class="progress-dot"></div>
+      <div class="progress-dot"></div>
+      <div class="progress-dot"></div>
+      <div class="progress-dot"></div>
+      <div class="progress-dot"></div>
+    </div>
+    <div class="eyebrow">Question 01 of 07</div>
+    <h2>What is your age?</h2>
+    <div class="slider-block">
+      <div class="slider-value"><span id="ageOut">28</span><span class="unit">yrs</span></div>
+      <input type="range" min="18" max="45" value="28" step="1" id="ageInput" oninput="document.getElementById('ageOut').textContent = this.value">
+      <div class="slider-range"><span>18</span><span>45</span></div>
+    </div>
+    <button class="btn" onclick="next()">Continue <span>→</span></button>
+  </div>
+
+  <div class="screen" id="screen-2">
+    <div class="progress">
+      <div class="progress-dot done"></div>
+      <div class="progress-dot current"></div>
+      <div class="progress-dot"></div>
+      <div class="progress-dot"></div>
+      <div class="progress-dot"></div>
+      <div class="progress-dot"></div>
+      <div class="progress-dot"></div>
+    </div>
+    <div class="eyebrow">Question 02 of 07</div>
+    <h2>Where would the child go to school?</h2>
+    <div class="options">
+      <button class="option" onclick="select('school','public')">Public school <span class="arrow">→</span></button>
+      <button class="option" onclick="select('school','model-c')">Former Model C <span class="arrow">→</span></button>
+      <button class="option" onclick="select('school','private')">Private (Redhill, St Stithians, Crawford) <span class="arrow">→</span></button>
+      <button class="option" onclick="select('school','elite')">The elite kind. You know the ones. <span class="arrow">→</span></button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-3">
+    <div class="progress">
+      <div class="progress-dot done"></div>
+      <div class="progress-dot done"></div>
+      <div class="progress-dot current"></div>
+      <div class="progress-dot"></div>
+      <div class="progress-dot"></div>
+      <div class="progress-dot"></div>
+      <div class="progress-dot"></div>
+    </div>
+    <div class="eyebrow">Question 03 of 07</div>
+    <h2>Medical aid plan?</h2>
+    <div class="options">
+      <button class="option" onclick="select('medical','none')">None. Brave. <span class="arrow">→</span></button>
+      <button class="option" onclick="select('medical','hospital')">Hospital plan only <span class="arrow">→</span></button>
+      <button class="option" onclick="select('medical','comprehensive')">Comprehensive <span class="arrow">→</span></button>
+      <button class="option" onclick="select('medical','executive')">Executive / Discovery Classic <span class="arrow">→</span></button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-4">
+    <div class="progress">
+      <div class="progress-dot done"></div>
+      <div class="progress-dot done"></div>
+      <div class="progress-dot done"></div>
+      <div class="progress-dot current"></div>
+      <div class="progress-dot"></div>
+      <div class="progress-dot"></div>
+      <div class="progress-dot"></div>
+    </div>
+    <div class="eyebrow">Question 04 of 07</div>
+    <h2>Childcare for the first six years?</h2>
+    <div class="options">
+      <button class="option" onclick="select('care','family')">Ouma helps. R0. <span class="arrow">→</span></button>
+      <button class="option" onclick="select('care','daycare')">Daycare and pre-primary <span class="arrow">→</span></button>
+      <button class="option" onclick="select('care','nanny')">Full-time nanny <span class="arrow">→</span></button>
+      <button class="option" onclick="select('care','both')">Nanny and Reddam pre-primary <span class="arrow">→</span></button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-5">
+    <div class="progress">
+      <div class="progress-dot done"></div>
+      <div class="progress-dot done"></div>
+      <div class="progress-dot done"></div>
+      <div class="progress-dot done"></div>
+      <div class="progress-dot current"></div>
+      <div class="progress-dot"></div>
+      <div class="progress-dot"></div>
+    </div>
+    <div class="eyebrow">Question 05 of 07</div>
+    <h2>Extra-murals. Be honest.</h2>
+    <div class="options">
+      <button class="option" onclick="select('extras','minimal')">Soccer at school. That's it. <span class="arrow">→</span></button>
+      <button class="option" onclick="select('extras','moderate')">Swimming, piano, one tutor <span class="arrow">→</span></button>
+      <button class="option" onclick="select('extras','heavy')">Hockey tour, drama, three tutors, a horse <span class="arrow">→</span></button>
+      <button class="option" onclick="select('extras','obscene')">SA U13 anything <span class="arrow">→</span></button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-6">
+    <div class="progress">
+      <div class="progress-dot done"></div>
+      <div class="progress-dot done"></div>
+      <div class="progress-dot done"></div>
+      <div class="progress-dot done"></div>
+      <div class="progress-dot done"></div>
+      <div class="progress-dot current"></div>
+      <div class="progress-dot"></div>
+    </div>
+    <div class="eyebrow">Question 06 of 07</div>
+    <h2>University?</h2>
+    <div class="options">
+      <button class="option" onclick="select('uni','none')">A gap year that becomes permanent <span class="arrow">→</span></button>
+      <button class="option" onclick="select('uni','local')">UCT, Wits, Stellenbosch <span class="arrow">→</span></button>
+      <button class="option" onclick="select('uni','postgrad')">Undergrad plus postgrad <span class="arrow">→</span></button>
+      <button class="option" onclick="select('uni','overseas')">Somewhere with snow <span class="arrow">→</span></button>
+    </div>
+  </div>
+
+  <div class="screen" id="screen-7">
+    <div class="progress">
+      <div class="progress-dot done"></div>
+      <div class="progress-dot done"></div>
+      <div class="progress-dot done"></div>
+      <div class="progress-dot done"></div>
+      <div class="progress-dot done"></div>
+      <div class="progress-dot done"></div>
+      <div class="progress-dot current"></div>
+    </div>
+    <div class="eyebrow">Question 07 of 07</div>
+    <h2>Final question. How often, currently?</h2>
+    <p class="sub">Sexual activity per week. We won't tell.</p>
+    <div class="slider-block">
+      <div class="slider-value"><span id="freqOut">2</span><span class="unit">/ wk</span></div>
+      <input type="range" min="0" max="10" value="2" step="1" id="freqInput" oninput="document.getElementById('freqOut').textContent = this.value">
+      <div class="slider-range"><span>0</span><span>10+</span></div>
+    </div>
+    <button class="btn" onclick="reveal()">Calculate projection <span>→</span></button>
+  </div>
+
+  <div class="screen" id="screen-reveal">
+    <div class="reveal-eyebrow">Your eighteen-year projection</div>
+    <p class="reveal-title">The cost of not having Feelz on hand.</p>
+
+    <div class="figure-card">
+      <div class="figure-label">Estimated child cost, age 0–18</div>
+      <div class="figure-value"><span class="figure-currency">R</span><span id="resultTotal">0</span></div>
+      <div class="figure-note">School, medical, care, extra-murals, university, and the obvious essentials.</div>
+    </div>
+
+    <div class="figure-card feelz-card">
+      <div class="figure-label">Cost of Feelz, same period, your frequency</div>
+      <div class="figure-value"><span class="figure-currency">R</span><span id="resultFeelz">0</span></div>
+      <div class="figure-note">Based on your stated activity, R7.42 per unit, over 18 years.</div>
+    </div>
+
+    <div class="figure-card diff-card">
+      <div class="figure-label">Difference</div>
+      <div class="figure-value"><span class="figure-currency">R</span><span id="resultDiff">0</span></div>
+      <div class="figure-note">Feelz is approximately <strong id="resultMultiplier" style="color:#fff;">0</strong>× cheaper than the alternative.</div>
+    </div>
+
+    <div class="verdict">
+      <p class="verdict-text" id="verdictLine">—</p>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn" onclick="openShop()">Shop Feelz <span>→</span></button>
+      <button class="btn btn-secondary" onclick="shareResult()">Share my number</button>
+      <button class="btn btn-secondary" onclick="restart()">Recalculate</button>
+    </div>
+
+    <p class="footnote">
+      Figures grounded in StatsSA household expenditure data, BankservAfrica child cost indices, and our own slightly unhinged spreadsheets. Methodology available on request. For illustrative purposes only. Feelz accepts no responsibility for life decisions made as a result of viewing this page, though we would like to take some credit.
+    </p>
+  </div>
+
+  <div class="footer">
+    <span>feelz</span> &nbsp;·&nbsp; comparatively affordable
+  </div>
+
+</div>
+
+<script>
+  const state = { step: 0, school: null, medical: null, care: null, extras: null, uni: null, age: 28, freq: 2 };
+  const screens = ['screen-intro','screen-1','screen-2','screen-3','screen-4','screen-5','screen-6','screen-7','screen-reveal'];
+  const labels  = ['Intro','01 / 07','02 / 07','03 / 07','04 / 07','05 / 07','06 / 07','07 / 07','Result'];
+
+  function show(i) {
+    screens.forEach((id, idx) => {
+      const el = document.getElementById(id);
+      el.classList.toggle('active', idx === i);
+    });
+    document.getElementById('stepCounter').textContent = labels[i];
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function next() {
+    if (state.step === 1) state.age = parseInt(document.getElementById('ageInput').value);
+    state.step++;
+    show(state.step);
+  }
+
+  function select(q, v) {
+    state[q] = v;
+    next();
+  }
+
+  const costs = {
+    school:  { public: 80000, 'model-c': 450000, private: 2200000, elite: 3800000 },
+    medical: { none: 0, hospital: 180000, comprehensive: 540000, executive: 1200000 },
+    care:    { family: 0, daycare: 240000, nanny: 540000, both: 780000 },
+    extras:  { minimal: 60000, moderate: 320000, heavy: 850000, obscene: 1600000 },
+    uni:     { none: 0, local: 480000, postgrad: 780000, overseas: 2400000 }
+  };
+
+  const baseCost = 850000;
+
+  function reveal() {
+    state.freq = parseInt(document.getElementById('freqInput').value);
+
+    const total = baseCost
+      + costs.school[state.school]
+      + costs.medical[state.medical]
+      + costs.care[state.care]
+      + costs.extras[state.extras]
+      + costs.uni[state.uni];
+
+    const condomsPerYear = state.freq * 52;
+    const feelzCost = Math.round((condomsPerYear * 18) * 7.42);
+    const diff = total - feelzCost;
+    const multiplier = feelzCost > 0 ? Math.round(total / feelzCost) : total;
+
+    document.getElementById('resultTotal').textContent = total.toLocaleString('en-ZA');
+    document.getElementById('resultFeelz').textContent = feelzCost.toLocaleString('en-ZA');
+    document.getElementById('resultDiff').textContent  = diff.toLocaleString('en-ZA');
+    document.getElementById('resultMultiplier').textContent = multiplier.toLocaleString('en-ZA');
+
+    let line = '';
+    if (total > 6000000)      line = 'You were going to fund a small university. You could fund Feelz forever instead.';
+    else if (total > 4000000) line = 'That is a sea-facing apartment in Sea Point. Or a great many Feelz. Your call.';
+    else if (total > 2500000) line = 'A holiday home in Hermanus. Or Feelz. You choose.';
+    else if (total > 1500000) line = 'A bakkie, a deposit, and a long weekend in Mauritius. Or Feelz.';
+    else                       line = 'A modest spend, all things considered. Still considerably more than Feelz.';
+    document.getElementById('verdictLine').textContent = line;
+
+    state.step = 8;
+    show(8);
+  }
+
+  function restart() {
+    state.step = 0;
+    state.school = null;
+    state.medical = null;
+    state.care = null;
+    state.extras = null;
+    state.uni = null;
+    show(0);
+  }
+
+  function shareResult() {
+    const total = document.getElementById('resultTotal').textContent;
+    const url = window.location.href;
+    const text = `I just did Feelz Mathz. My eighteen-year projection: R${total}. What's yours?`;
+    if (navigator.share) {
+      navigator.share({ title: 'Feelz Mathz', text: text, url: url }).catch(() => {});
+    } else {
+      navigator.clipboard.writeText(text + ' ' + url).then(() => {
+        alert('Copied to clipboard. Paste anywhere.');
+      });
+    }
+  }
+
+  function openShop() {
+    window.open('https://feelz.co.za', '_blank');
+  }
+</script>
+
+</body>
+</html>
